@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Tech Stack
+
+- **Framework**: [Next.js](https://nextjs.org) 16.1.1 (App Router)
+- **React**: 19.2.3
+- **Language**: [TypeScript](https://www.typescriptlang.org) 5
+- **Styling**: [Tailwind CSS](https://tailwindcss.com) 4 (with PostCSS)
+- **Animations**: [Motion](https://motion.dev) (Framer Motion) 12.23.26
+- **Font**: General Sans (local variable font via `next/font`)
+- **Linting**: ESLint with Next.js config
 
 ## Getting Started
 
 First, run the development server:
 
 ```bash
+npm install
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Assumptions & Implementation Notes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Architecture
 
-## Learn More
+- Uses Next.js **App Router** architecture with the `app/` directory structure
+- Client components are marked with `"use client"` directive for interactivity and animations
+- Server components are used by default for better performance
 
-To learn more about Next.js, take a look at the following resources:
+### Styling & Theming
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Tailwind CSS v4** is configured with PostCSS using `@tailwindcss/postcss`
+- Custom CSS variables are defined in `app/globals.css` for theming (colors, gradients, etc.)
+- Theme variables are mapped to Tailwind utilities via `@theme inline` directive
+- Responsive design implemented with Tailwind's breakpoint utilities
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Fonts
 
-## Deploy on Vercel
+- **General Sans** variable font is loaded locally via `next/font/local`
+- Supports weights 200-700 in both normal and italic styles
+- Font is optimized and self-hosted for better performance
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Animations
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Motion (Framer Motion)** is used for page animations and transitions
+- Animated elements include:
+  - Navbar fade-in on page load
+  - Hero section content animations
+  - Cloud layers with staggered entrance animations
+  - Bird SVGs with position and opacity animations
+  - Scroll indicator with continuous bounce animation
+- Animations use easing functions (`easeOut`, `easeInOut`) for smooth transitions
+
+### Components
+
+- **Landing page components** are organized in `component/landing/`:
+  - `navbar.tsx` - Responsive navigation with mobile menu
+  - `hero.tsx` - Hero section with CTA buttons
+  - `cloud-birds.tsx` - Animated decorative elements (clouds and birds)
+  - `scroll-bottom.tsx` - Scroll indicator animation
+- Components use TypeScript for type safety
+
+### SVG Graphics
+
+- Custom SVG graphics are used for:
+  - Logo (`public/logo.svg`)
+  - Bird illustrations (inline in components)
+  - Cloud wave patterns (layered for depth effect)
+- SVGs are optimized and use `preserveAspectRatio` for responsive scaling
+
+### Performance Considerations
+
+- Images use Next.js `Image` component for optimization
+- Font loading uses `display: swap` to prevent layout shift
+- Client components are scoped to only where interactivity is needed
+
+--Deployed on vercel
