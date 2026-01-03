@@ -66,9 +66,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 - Custom SVG graphics are used for:
   - Logo (`public/logo.svg`)
-  - Bird illustrations (inline in components)
+  - Bird illustrations (inline in components) 
   - Cloud wave patterns (layered for depth effect)
-- SVGs are optimized and use `preserveAspectRatio` for responsive scaling
+
 
 ### Performance Considerations
 
@@ -77,3 +77,4 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - Client components are scoped to only where interactivity is needed
 
 --Deployed on vercel
+https://feeble-eta.vercel.app/
